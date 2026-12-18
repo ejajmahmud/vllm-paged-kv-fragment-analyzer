@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm-paged-kv-fragment-analyzer"
+version = "0.1.0"
+description = "Models PagedAttention KV-cache block tables across concurrent sequences to measure internal tail-block fragmentation, external pool fragmentation, CoW prefix sharing, and preemption risk"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+vllm-paged-kv-fragment-analyzer = "vllm_paged_kv_fragment_analyzer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vllm_paged_kv_fragment_analyzer*"]
